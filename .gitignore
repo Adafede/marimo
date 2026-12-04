@@ -125,7 +125,6 @@ dmypy.json
 
 # --- Local agent tooling (not for publication) ---
 .kb/
-graphify-out/
 CLAUDE.md
 GEMINI.md
 .claude/
