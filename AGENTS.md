@@ -23,7 +23,6 @@ python -m http.server -d _site
 > **Gotcha:** `uv run` may fail on macOS due to `loro` (a Rust dependency of
 > `marimo`). If so, use globally-installed tools directly:
 > - `ruff check .` and `ruff format .` (ruff is installed globally)
-> - `graphify extract . --code-only --no-cluster --out .` (graphify is installed globally)
 
 ## Build / Test / Lint / Format
 
@@ -58,33 +57,21 @@ dependencies directly into each app's Python file before exporting to WASM.
 This is done via regex-based import resolution and topological sorting.
 Do not change module import patterns without verifying the build still works.
 
-## Graphify Knowledge Graph
+## Code Knowledge Graph
 
-A graphify knowledge graph is available for code navigation:
-
-```bash
-# Regenerate the graph (requires graphify v0.9.90+)
-graphify extract . --code-only --no-cluster --out .
-
-# Query the graph
-graphify explain "build.py"
-graphify path "AGENTS.md" "build.py"
-```
-
-Output is written to `graphify-out/` (gitignored). The graph covers all tracked
-Python files, configs, and templates.
+When available, use the global `codebase-memory-mcp` MCP tools (`search_graph`,
+`trace_path`, `get_architecture`) for code navigation across Python modules,
+configs, and templates.
 
 ## Conventions
 
 - Notebook scripts use PEP 723 inline dependencies (`# /// script` block)
 - Module functions follow numpydoc-style docstrings
 - `.kb/` directory holds informal knowledge base notes (gitignored)
-- `.agentignore` controls what graphify excludes from the graph
 - `AGENTS.md` is tracked and is the canonical instruction file
 
 ## Do NOT Touch
 
-- `graphify-out/` — auto-generated, regenerable
 - `_site/` — build output
 - `uv.lock` — managed by `uv`
 - `AGENTS.md` content in this repo is the canonical instruction file (do not
@@ -102,6 +89,6 @@ Before completing a change, run:
 ## Agent Configuration
 
 Contributors using Claude Code may create `.claude/settings.json` locally with
-permissions to allow `ruff check`, `ruff format`, `git` operations, and `graphify`
-commands while denying destructive actions like `rm -rf`, `git push`, and
-`git remote` modifications.
+permissions to allow `ruff check`, `ruff format`, and `git` operations while
+denying destructive actions like `rm -rf`, `git push`, and `git remote`
+modifications.
