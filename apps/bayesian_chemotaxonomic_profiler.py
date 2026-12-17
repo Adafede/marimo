@@ -36,7 +36,7 @@ NAIVE APPROACH (wrong): Count how many taxa have the scaffold vs don't.
 OUR APPROACH: Bayesian inference with ROPE-based decision-making
 1. Only count INVESTIGATED taxa as evidence
 2. Weight observations by phylogenetic diversity (5 species from 1 genus < 3 species from different phyla)
-3. Use 89% credible intervals following Kruschke (2015)
+3. Use 89% credible intervals (a convention popularised by McElreath, 2020)
 4. Use ROPE (Region of Practical Equivalence) for decisions
 
 ===========================================================================
@@ -59,9 +59,10 @@ DECISIONS:
 
 Credible Interval (CI)
 ----------------------
-We use 89% CI following Kruschke (2015):
-- 89% is a prime number, reminding us the choice is arbitrary
-- 95% is a frequentist convention with no Bayesian justification
+We use 89% CI, a convention popularised by McElreath (2020, Statistical
+Rethinking), who picked 89 (a prime) to stress that the interval width is an
+arbitrary choice. Kruschke (2015) uses 95% HDIs; the ROPE decision rule below
+follows Kruschke. Any width can be used; 89% is a convention, not a requirement.
 - We compute equal-tailed intervals, which equal HDI for symmetric distributions
 
 ESS (Effective Sample Size)
@@ -91,6 +92,7 @@ Decision:  Based on CI position relative to ROPE
 References
 ----------
 - John K. Kruschke (2015) Doing Bayesian Data Analysis (Second Edition). Academic Press. https://doi.org/10.1016/B978-0-12-405888-0.00001-5
+- Richard McElreath (2020) Statistical Rethinking: A Bayesian Course with Examples in R and Stan (Second Edition). CRC Press. https://doi.org/10.1201/9780429029608
 - Gelman et al. (2008) A weakly informative default prior distribution for logistic and other regression models. The Annals of Applied Statistics. 2(4):1360-1383. https://doi.org/10.1214/08-AOAS191
 - Rutz et al. (2022) The LOTUS initiative for open knowledge management in natural products research. eLife 11:e70780. https://doi.org/10.7554/eLife.70780
 
@@ -159,7 +161,7 @@ with app.setup:
         continuity_correction: float
         # Minimum baseline rate to prevent numerical issues
         min_theta_0: float
-        # Credible interval probability mass (89% following Kruschke 2015)
+        # Credible interval probability mass (89%, convention from McElreath 2020)
         ci_prob: float
         # ROPE half-width on log2 fold-change scale
         rope_half_width: float
@@ -235,29 +237,31 @@ with app.setup:
 
     # CI_PROB = 0.89 (Credible Interval probability mass)
     # --------------------------------------------------
-    # Following Kruschke (2015):
-    # - 89% is a prime number, reminding us the choice is arbitrary
-    # - 95% is a frequentist convention with no Bayesian justification
+    # 89% follows the convention popularised by McElreath (2020, Statistical
+    # Rethinking), who chose a prime to stress that the width is arbitrary.
+    # (Kruschke (2015), the source of the ROPE decision rule, uses 95% HDIs.)
     # We compute Equal-Tailed Intervals (ETI), which equal HDI for symmetric
     # distributions and are a close approximation for moderately skewed ones.
 
     # ROPE_HALF_WIDTH = 0.1 (Region of Practical Equivalence)
     # -------------------------------------------------------
-    # ROPE defines "practically equivalent to baseline" as [θ₀ - ε, θ₀ + ε].
-    # Default ε = 0.1 means ±10% on log2 scale is considered "no meaningful effect".
+    # ROPE defines "practically equivalent to baseline" as ±ε on the log2
+    # fold-change scale, i.e. [θ₀·2^-ε, θ₀·2^+ε] on the probability scale.
+    # Default ε = 0.1 means fold-changes between 0.933× and 1.072× are
+    # considered "no meaningful effect".
     #
-    # Example: If baseline θ₀ = 0.05 (5%), ROPE is [0.04, 0.06] on log2 scale.
+    # Example: If baseline θ₀ = 0.05 (5%), ROPE is about [0.0467, 0.0536].
     # A posterior entirely above ROPE → practically enriched.
     # A posterior overlapping ROPE → undecided.
     # A posterior entirely below ROPE → practically depleted.
     #
-    # The value 0.1 (≈ ±0.14 log2 fold-change) follows Cohen's "small effect"
-    # convention adapted to proportions. Adjust based on domain knowledge.
+    # The value 0.1 is a pragmatic default, not derived from a published
+    # effect-size convention. Adjust based on domain knowledge.
 
     # MIN_ESS = 3 (Minimum Effective Sample Size for "reliable" inference)
     # --------------------------------------------------------------------
-    # The "rule of three": with fewer than 3 observations, we cannot reliably
-    # distinguish signal from noise. This is NOT arbitrary:
+    # A heuristic minimum: with fewer than 3 effective observations, we cannot
+    # reliably distinguish signal from noise. The cut-off is a judgement call:
     # - With n=1, any binary outcome has 100% frequency
     # - With n=2, we can only observe 0%, 50%, or 100%
     # - With n=3, we start to see meaningful variation
@@ -377,7 +381,7 @@ with app.setup:
     # - Parent information is a gentle nudge, not a strong constraint
     # - Higher values would make it hard for a genus to show different
     #   enrichment than its family, even with strong evidence
-    # - 0.1 is a common choice for "weak shrinkage" in hierarchical models
+    # - 0.1 is a pragmatic choice for weak shrinkage (not a published default)
 
     BAYESIAN_PRIORS: Final[BayesianPriorsDict] = {
         "prior_strength": 1.0,
@@ -1519,7 +1523,7 @@ def process_rank_minimal(
     # Where w = hierarchical_weight (0 = pure global, 1 = pure parent)
     #
     # This allows child's evidence to dominate while parent provides
-    # subtle guidance. Default w=0.2 means prior is 80% global, 20% parent.
+    # subtle guidance. Default w=0.1 means prior is 90% global, 10% parent.
     # TODO THIS IS GONE FOR NOW
     # ========================================================
     # PRIOR COMPUTATION
