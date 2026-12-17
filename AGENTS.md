@@ -43,7 +43,7 @@ pyupgrade, and zizmor (GitHub Actions security).
 
 - `apps/` — Marimo apps (exported with `--mode run`, modules inlined)
 - `notebooks/` — Marimo notebooks (exported with `--mode edit`, for display)
-- `modules/` — Reusable Python modules (118 files across 13 subpackages)
+- `modules/` — Reusable Python modules, grouped in subpackages (see `ls modules/`)
 - `templates/` — Jinja2 templates for the site index page
 - `.github/scripts/build.py` — Build/export script (symlinked from root `build.py`)
 - `prek.toml` — Pre-commit hooks configuration
@@ -80,7 +80,7 @@ configs, and templates.
 ## Verification
 
 Before completing a change, run:
-1. `ruff check .` — must pass (76 pre-existing errors; see [tool.ruff] in pyproject.toml)
+1. `ruff check .` — must pass with no errors (it passes cleanly on `main`; see [tool.ruff] in pyproject.toml)
    - Some errors in `notebooks/`, `apps/`, and `modules/` are intentionally ignored via
      per-file rules due to marimo's reactive programming patterns
 2. `uv run .github/scripts/build.py` — build must succeed (may fail on loro/Rust)
