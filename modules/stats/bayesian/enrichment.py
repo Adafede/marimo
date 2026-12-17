@@ -63,7 +63,7 @@ def rope_decision(
     alpha: np.ndarray | float,
     beta: np.ndarray | float,
     baseline: np.ndarray | float,
-    rope_width: float = 0.5,
+    rope_width: float = 0.1,
     ci_probability: float = 0.89,
     log_base: float = 2,
 ) -> tuple[np.ndarray | str, np.ndarray | float, np.ndarray | float]:
@@ -87,7 +87,10 @@ def rope_decision(
     baseline : np.ndarray | float
         Baseline.
     rope_width : float
-        Default is 0.5.
+        ROPE half-width on the log fold-change scale. Default is 0.1, the same
+        as ``ROPE_HALF_WIDTH`` in ``apps/bayesian_chemotaxonomic_profiler.py``
+        (with ``log_base=2``, fold-changes between 2**-0.1 and 2**0.1 are
+        treated as practically equivalent).
     ci_probability : float
         Default is 0.89.
     log_base : float
