@@ -226,7 +226,7 @@ def likelihood_ratio_positive(
     if sens is not None and fpr is not None:
         s = np.asarray(sens)
         f = np.asarray(fpr)
-    elif all(x is not None for x in [a, b, c, d]):
+    elif a is not None and b is not None and c is not None and d is not None:
         s = sensitivity(a, c, continuity_correction)
         f = false_positive_rate(b, d, continuity_correction)
     else:
@@ -236,12 +236,12 @@ def likelihood_ratio_positive(
 
 
 def likelihood_ratio_negative(
-    sens: np.ndarray | float = None,
-    spec: np.ndarray | float = None,
-    a: np.ndarray | int = None,
-    b: np.ndarray | int = None,
-    c: np.ndarray | int = None,
-    d: np.ndarray | int = None,
+    sens: np.ndarray | float | None = None,
+    spec: np.ndarray | float | None = None,
+    a: np.ndarray | int | None = None,
+    b: np.ndarray | int | None = None,
+    c: np.ndarray | int | None = None,
+    d: np.ndarray | int | None = None,
     continuity_correction: float = 0.5,
 ) -> np.ndarray | float:
     """Compute negative likelihood ratio.
@@ -276,7 +276,7 @@ def likelihood_ratio_negative(
     if sens is not None and spec is not None:
         fnr = 1 - np.asarray(sens)
         sp = np.asarray(spec)
-    elif all(x is not None for x in [a, b, c, d]):
+    elif a is not None and b is not None and c is not None and d is not None:
         fnr = false_negative_rate(a, c, continuity_correction)
         sp = specificity(b, d, continuity_correction)
     else:
@@ -286,11 +286,11 @@ def likelihood_ratio_negative(
 
 
 def f1_score(
-    prec: np.ndarray | float = None,
-    sens: np.ndarray | float = None,
-    a: np.ndarray | int = None,
-    b: np.ndarray | int = None,
-    c: np.ndarray | int = None,
+    prec: np.ndarray | float | None = None,
+    sens: np.ndarray | float | None = None,
+    a: np.ndarray | int | None = None,
+    b: np.ndarray | int | None = None,
+    c: np.ndarray | int | None = None,
     continuity_correction: float = 0.5,
 ) -> np.ndarray | float:
     """Compute F1 score (harmonic mean of precision and sensitivity).
@@ -321,7 +321,7 @@ def f1_score(
     if prec is not None and sens is not None:
         p = np.asarray(prec)
         s = np.asarray(sens)
-    elif all(x is not None for x in [a, b, c]):
+    elif a is not None and b is not None and c is not None:
         p = precision(a, b, continuity_correction)
         s = sensitivity(a, c, continuity_correction)
     else:

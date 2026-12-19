@@ -77,6 +77,10 @@ def contingency_table_2x2(
         Dictionary with contingency cells ``a``, ``b``, ``c``, ``c_eff``, ``d``, and total size ``N``.
 
     """
+    if feature_total is None or group_total is None or universe_size is None:
+        msg = "feature_total, group_total and universe_size are required"
+        raise ValueError(msg)
+
     a_r = np.asarray(a_raw, dtype=np.int32)
     f_tot = np.asarray(feature_total, dtype=np.int32)
     g_tot = np.asarray(group_total, dtype=np.int32)

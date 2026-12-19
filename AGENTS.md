@@ -32,7 +32,7 @@ python -m http.server -d _site
 | Lint | `ruff check .` |
 | Format | `ruff format .` |
 | Format check | `ruff format --check .` |
-| Type check | `uv run ty check .` (may fail — see gotcha above) |
+| Type check | `uvx ty check --config-file ty.toml` (same as the prek hook) |
 | Tests | No test suite exists yet |
 
 Lint and format run via pre-commit hooks (`prek run`). The hooks also run
