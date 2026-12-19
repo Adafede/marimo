@@ -43,7 +43,7 @@ def parse_search_results(csv_bytes: bytes) -> list[tuple[str, str]]:
         List of search results.
 
     """
-    df = pl.scan_csv(source=io.BytesIO(csv_bytes))
+    df = pl.read_csv(source=io.BytesIO(csv_bytes))
     if df.is_empty():
         return []
 
@@ -68,7 +68,7 @@ def parse_connectivity(csv_bytes: bytes) -> dict[str, int]:
         Dictionary containing connectivity.
 
     """
-    df = pl.scan_csv(source=io.BytesIO(csv_bytes))
+    df = pl.read_csv(source=io.BytesIO(csv_bytes))
     return {
         extract_qid_from_url(row.get("taxon", "")): int(
             row.get("compound_count", 0) or 0,
@@ -92,7 +92,7 @@ def parse_details(csv_bytes: bytes) -> dict[str, dict[str, str | None]]:
         Dictionary containing details.
 
     """
-    df = pl.scan_csv(source=io.BytesIO(csv_bytes))
+    df = pl.read_csv(source=io.BytesIO(csv_bytes))
     return {
         extract_qid_from_url(row.get("taxon", "")): {
             "description": row.get("taxonDescription"),
