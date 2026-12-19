@@ -6,4 +6,4 @@
 # would otherwise ignore these rules.
 
 [rules]
-unresolved-import = "ignore"
+import-not-found = "ignore"
