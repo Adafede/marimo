@@ -15,8 +15,8 @@ def parse_sparql_response(response_bytes: bytes) -> pl.LazyFrame:
                   when they need a materialized DataFrame. This minimizes peak memory.
                 - If PyArrow is available, use PyArrow's CSV reader and convert to Polars,
                   then return a LazyFrame via `.lazy()`.
-                - Fall back to in-memory `pl.read_csv(...).lazy()` with low_memory and
-                  rechunk disabled.
+                - Fall back to in-memory `pl.read_csv(...).lazy()` with low_memory
+                  enabled.
 
                 The function returns a LazyFrame (not materialized). Callers should use
                 `.collect()` when they need an eager DataFrame.
@@ -47,7 +47,6 @@ def parse_sparql_response(response_bytes: bytes) -> pl.LazyFrame:
         lf = pl.scan_csv(
             io.BytesIO(response_bytes),
             low_memory=True,
-            rechunk=False,
         )
         return lf
     except Exception:
@@ -57,7 +56,6 @@ def parse_sparql_response(response_bytes: bytes) -> pl.LazyFrame:
         return pl.read_csv(
             io.BytesIO(response_bytes),
             low_memory=True,
-            rechunk=False,
             try_parse_dates=True,
             ignore_errors=True,
         ).lazy()
