@@ -9,7 +9,9 @@ notebooks to WebAssembly and deploy them to GitHub Pages.
 - `apps/lotus_exporter.py`: Export compound data from LOTUS
 - `apps/lotus_pubchem_tree.py`: Build taxonomic trees from PubChem
 - `apps/lotus_wikidata_explorer.py`: Explore Wikidata for compound data
-- `apps/mols.py`: Molecular structure utilities
+- `apps/mols.py`: SMARTS highlighting and maximum common substructure search
+- `apps/remote_demo.py`: Minimal app that imports from `modules/`
+- `apps/wikidata_connector.py`: Connections between Wikidata entities
 - `notebooks/fibonacci.py`: Interactive Fibonacci sequence calculator
 - `notebooks/npclassifier.py`: NPClassifier demo notebook
 
@@ -26,17 +28,15 @@ notebooks to WebAssembly and deploy them to GitHub Pages.
 
 ## Including data or assets
 
-To include data or assets in your notebooks, add them to the `public/`
-directory.
+To include data or assets in your notebooks, add them to a `public/` directory
+next to the notebook (for example `apps/public/`).
 
-For example, a notebook can load an image from `public/` via:
+For example, a notebook can load a CSV file from `public/` via:
 
 ```python
 import marimo as mo
+import polars as pl
 
-img = mo.ui.file(label="Upload image")
-
-# Load asset using notebook_location
 df = pl.read_csv(mo.notebook_location() / "public" / "your_data.csv")
 ```
 
@@ -44,17 +44,22 @@ df = pl.read_csv(mo.notebook_location() / "public" / "your_data.csv")
 
 This repository includes two example templates for the generated site:
 
-1. `index.html.j2` (default): A template with styling and a footer
-2. `tailwind.html.j2`: A minimal and lean template using Tailwind CSS
+1. `index.html.j2`: A template with styling and a footer
+2. `tailwind.html.j2` (default): A minimal and lean template using Tailwind CSS
 
 To use a specific template, pass the `--template` parameter to the build script:
 
 ```bash
-uv run .github/scripts/build.py --template templates/tailwind.html.j2
+uv run .github/scripts/build.py --template templates/index.html.j2
 ```
 
 You can also create your own custom templates. See the
 [templates/README.md](templates/README.md) for more information.
+
+## Shared modules
+
+Apps can import from `modules/`. WebAssembly exports cannot load local packages,
+so the build script inlines these imports into each app before exporting it.
 
 ## 🧪 Testing
 
