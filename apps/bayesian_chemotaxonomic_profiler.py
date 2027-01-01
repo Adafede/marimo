@@ -145,8 +145,6 @@ with app.setup:
     from modules.net.sparql.execute_with_retry import execute_with_retry
     from modules.net.sparql.parse_response import parse_sparql_response
 
-    # alt.data_transformers.enable("vegafusion")
-
     # Patch urllib for Pyodide/WASM (browser) compatibility
     IS_PYODIDE = "pyodide" in sys.modules
     if IS_PYODIDE:
@@ -2778,8 +2776,6 @@ def lineage_profile_viz(markers):
 
     # Find "good examples" - scaffolds with consistent enrichment across ranks
     # Sort by average enrichment (best signal), then scaffold size for reproducibility
-    # Limit examples to reduce memory
-    # MAX_EXAMPLES = 100
 
     good_examples_df = (
         markers.filter(pl.col("rope_decision") == "enriched")
