@@ -811,18 +811,9 @@ with app.setup:
             return df.with_columns(
                 [
                     pl.col("compound").cast(pl.UInt32),
-                    # pl.col("name").cast(pl.Utf8),
-                    # pl.col("inchikey").cast(pl.Utf8),
-                    # pl.col("smiles").cast(pl.Utf8),
-                    # pl.col("taxon_name").cast(pl.Utf8),
                     pl.col("taxon").cast(pl.UInt32),
-                    # pl.col("ref_title").cast(pl.Utf8),
-                    # pl.col("ref_doi").cast(pl.Utf8),
                     pl.col("reference").cast(pl.UInt32),
                     pl.col("mass").cast(pl.Float32),
-                    # pl.col("mf").cast(pl.Utf8),
-                    # pl.col("statement").cast(pl.Utf8),
-                    # pl.col("ref").cast(pl.Utf8),
                 ],
             )
 
